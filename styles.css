@@ -1,0 +1,129 @@
+/* Basic variables for themes */
+:root {
+  --header-bg: #4caf50;
+  --sidebar-bg: #eee;
+  --main-bg: #fff;
+  --footer-bg: #4caf50;
+  --text-color: #222;
+  --link: #6c29ab;
+}
+body.dark {
+  --header-bg: #242424;
+  --sidebar-bg: #313131;
+  --main-bg: #181818;
+  --footer-bg: #222;
+  --text-color: #fafafa;
+  --link: #d1a5ff;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--main-bg);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+/* Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: 60px 1fr 40px;
+  height: 100vh;
+}
+
+.header {
+  grid-area: header;
+  background: var(--header-bg);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  font-size: 1.3em;
+}
+.theme-switch {
+  font-size: 0.98em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background: var(--sidebar-bg);
+  padding: 30px 18px;
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sidebar a {
+  text-decoration: underline;
+  color: var(--link);
+  font-size: 1.1em;
+  display: block;
+  margin-bottom: 18px;
+  transition: color 0.2s;
+}
+.sidebar a:hover {
+  color: #222;
+}
+body.dark .sidebar a:hover {
+  color: #fafafa;
+}
+
+.main {
+  grid-area: main;
+  background: var(--main-bg);
+  padding: 38px 32px;
+}
+.main h2 {
+  margin-top: 0;
+}
+
+.footer {
+  grid-area: footer;
+  background: var(--footer-bg);
+  color: #fff;
+  text-align: center;
+  line-height: 40px;
+  font-size: 1em;
+  letter-spacing: 1px;
+}
+
+/* Responsive Design */
+@media (max-width: 750px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+    grid-template-rows: 60px 80px 1fr 40px;
+    height: auto;
+  }
+  .sidebar {
+    padding: 10px 8px;
+    font-size: 0.95em;
+  }
+  .main {
+    padding: 14px 4vw;
+  }
+}
+
+@media (max-width: 500px) {
+  .header, .footer {
+    font-size: 1em;
+    padding: 0 10px;
+  }
+  .main {
+    font-size: 0.98em;
+    padding: 20px 2vw;
+  }
+}
